@@ -1,4 +1,3 @@
-# Installation manual
 _Disclaimer: This installation manual has been created on the expectations that the user uses a Windows machine. The installation procedure may differ to some extent by the use of other operative system._
 
 ## Downloads
