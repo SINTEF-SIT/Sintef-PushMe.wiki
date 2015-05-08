@@ -16,7 +16,7 @@ To add the repository, start by logging in to the GitHub Desktop application. Wh
 
 ## MySQL
 Download the MySQL Installer from the link provided in the Downloads section above. 
-Start the installer and agree to the license agreement. Choose the Custom setup type. In the Product selection, choose the following products:
+Start the installer and agree to the license agreement. Choose the Custom setup type. In the Product selection, choose the following products:<br>
 •	MySQL Server - X86/X64 (depending on your OS)<br>
 •	MySQL Workbench - X86/X64 (depending on your OS)<br>
 •	Connector/J - X86<br>
