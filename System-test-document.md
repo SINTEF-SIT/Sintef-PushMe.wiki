@@ -10,7 +10,7 @@ Schedule and Milestones
 ##SUCCESS CRITERIA
 Status of each exit criteria below is set to passed.
 •	Issues with fix version 1.0 are closed<br>
-•	Tests are executed according to test plan, all high risk/priority tests are run and no severe defects are found<br>
+•	Tests are executed according to test plan, all high risk/priority tests are run and no severe defects are found
 •	No new functionality is added during System Test execution<br>
 •	0 critical cases open<br>	 
 •	0 high cases open<br>
@@ -36,7 +36,7 @@ Process- or standard-compliant: Specified by industry-specific standards.<br>
 Dynamic and heuristic: Exploratory testing, execution & evaluation are concurrent tasks.<br>
 Consultative	 
 
-Risk - Priority - Test technique - Coverage type
+Risk - Priority - Test technique - Coverage type<br>
 1 - affects "whole" product - Critical - Positive testing - Standard scenario<br>
 2 - affects large part of product - High - Negative testing - Non-standard scenario<br>
 3 - affects isolated part of product - Medium - Boundaries	 <br>
