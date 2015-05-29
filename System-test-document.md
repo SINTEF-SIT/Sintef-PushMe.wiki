@@ -1,5 +1,5 @@
 #SYSTEM TEST DOCUMENT
-Below follows the document created for the system test held in the end of the project period. This document was used by the developers and the QAs to ensure the quality of the product before release._
+_Below follows the document created for the system test held in the end of the project period. This document was used by the developers and the QAs to ensure the quality of the product before release._
 ##INTRODUCTION
 This chapter describes the strategy and approach to testing quality assurance used to validate the quality of the system prior to deploying version in Staging environment
 Schedule and Milestones
