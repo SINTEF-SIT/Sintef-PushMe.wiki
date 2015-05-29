@@ -66,34 +66,35 @@ Test data and database<br>
 Database server: localhost<br>
 Database: pushme<br>
 ##ROLES, ACTIVITIES AND RESPONSIBILITIES
-Team Leader / Quality assurance responsible: Ivar Andreas Nyland - Acceptance, exploratory
-System architect: Erik Bugge - Functional, usability, performance, navigation, exploratory
-Developer: Emil Heien - Acceptance, exploratory	
-Developer: Itishree Mohallick - UI / styling
-Designer / developer: Robin Nordlien - Acceptance, exporatory
-Customer: Thomas Vilarinho - Acceptance, exploratory
+Team Leader / Quality assurance responsible: Ivar Andreas Nyland - Acceptance, exploratory<br>
+System architect: Erik Bugge - Functional, usability, performance, navigation, exploratory<br>
+Developer: Emil Heien - Acceptance, exploratory	<br>
+Developer: Itishree Mohallick - UI / styling<br>
+Designer / developer: Robin Nordlien - Acceptance, exporatory<br>
+Customer: Thomas Vilarinho - Acceptance, exploratory<br>
   
 ##BUG REPORTING
-Bug: Confirmed bug. Worked in previous builds, does not work in 1.0.
-Improvement: No error message but functionality does not work as required
-Unconfirmed bug: Bug that need more testing/investigation
-Problem Case: Does not work in some situations or require workarounds
-Feature Request: Request for new feature
+Bug: Confirmed bug. Worked in previous builds, does not work in 1.0.<br>
+Improvement: No error message but functionality does not work as required<br>
+Unconfirmed bug: Bug that need more testing/investigation<br>
+Problem Case: Does not work in some situations or require workarounds<br>
+Feature Request: Request for new feature<br>
 
 ##TEST ACTIVITIES 
-Test case	Status	Tested by	Date
-Register a new user	DONE	 Everyone	 15.05.2015
-Log in	DONE	 Everyone	 15.05.2015
-Accessing admin interface	DONE	 Ivar	 20.05.2015
-Show number of steps today compared to daily goal	DONE	 Robin	 18.05.2015
-Training registration	DONE	 Itishree	 18.05.2015
-Logging functionality	DONE	 Robin	 20.05.2015
-Leader board / Trophies	DONE	 Emil	 15.05.2015
-Show random tips for user	DONE	 Emil	 19.05.2015
-Calendar shows activity on given day	DONE	Erik	20.05.2015
-Change activity level to change the goal	DONE	Erik	20.05.2015
-Change language from English to Norwegian	DONE	Robin	15.05.2015
-Use the following statuses:
-PENDING NOT WORKING DONE
+Test case	Status	Tested by	Date<br>
+Register a new user	DONE	 Everyone	 15.05.2015<br>
+Log in	DONE	 Everyone	 15.05.2015<br>
+Accessing admin interface	DONE	 Ivar	 20.05.2015<br>
+Show number of steps today compared to daily goal	DONE	 Robin	 18.05.2015<br>
+Training registration	DONE	 Itishree	 18.05.2015<br>
+Logging functionality	DONE	 Robin	 20.05.2015<br>
+Leader board / Trophies	DONE	 Emil	 15.05.2015<br>
+Show random tips for user	DONE	 Emil	 19.05.2015<br>
+Calendar shows activity on given day	DONE	Erik	20.05.2015<br>
+Change activity level to change the goal	DONE	Erik	20.05.2015<br>
+Change language from English to Norwegian	DONE	Robin	15.05.2015<br>
+
+Use the following statuses:<br>
+PENDING NOT WORKING DONE<br>
  
  
