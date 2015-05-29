@@ -1,5 +1,3 @@
-#USER MANUAL
-
 Welcome as user of Push Me, the go-to application for registering and managing your daily activities. This user manual will help you getting started, and guide you through the features present in Push Me.
 ##REGISTER A NEW USER
 To get started, you will have to register a new user. To do this, click the Register button in the top right corner of the front page. 
