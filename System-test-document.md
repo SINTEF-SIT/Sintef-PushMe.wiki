@@ -10,9 +10,9 @@ Schedule and Milestones
 ##SUCCESS CRITERIA
 Status of each exit criteria below is set to passed.
 •	Issues with fix version 1.0 are closed<br>
-•	Tests are executed according to test plan, all high risk/priority tests are run and no severe defects are found
+•	Tests are executed according to test plan, all high risk/priority tests are run and no severe defects are found<br>
 •	No new functionality is added during System Test execution<br>
-•	0 critical cases open<br>	 
+•	0 critical cases open	 
 •	0 high cases open<br>
 •	The level of Quality of the system must meet the requirements<br>
 ##TEST OBJECTIVES
