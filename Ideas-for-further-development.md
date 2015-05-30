@@ -17,6 +17,6 @@ We will in this chapter focus on the items in the requirements we did not implem
 ## Known bugs
 * Morris line charts do not show correct x-values
 * Login and signup forms do not respond to hitting the enter-key
-* Can't recieve week trophies(Fault most probably lies in (UserActivityController: 209 - 226)
+* Can't recieve week trophies
 * 
 * 
