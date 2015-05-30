@@ -23,4 +23,3 @@ Most of the application views are generated using an efficient templating system
 
 ***
 Ref: https://www.playframework.com/documentation/1.0/main
-***
