@@ -12,7 +12,7 @@ Congratulations! You are now ready to [install](/IT2901PhysicalActivity/Sintef-P
 
 
 # The code and logic behind PushMe
-This chapter will contain a description of each part of the system. It will tell you how they were implemented, what code languages were used, and which elements are dependent on eachother.
+This chapter will contain a description of each part of the system. It will tell you how they were implemented, what code languages were used and which elements are dependent on eachother.
 
 ## The main template
 In play it's common to use a [Scala main template](https://www.playframework.com/documentation/2.0/ScalaTemplateUseCases). We have called this `main.scala.html` and in this html file we add all imports (javascripts, css etc.) along with elements that will be shown on most of the pages in the application. We will not go into too much detail on the scala templates and the magic use of the `@` since you already know this so well (unless you skipped the tutorials on the top).  
@@ -265,8 +265,45 @@ This class is easily used to restrict methods by adding it on top of them:
 ...
 ```
 ## Step registration
-
+The system is mainly baseed upon the possibility to register steps acquired either through activities or pedometer recordings. Therefore we needed to implement two modules that could accomplish this.
 #### User activities
+To be able to register activities we needed first of all to display a list of lots of activities. Theses activities were already populated in the database by running our `physact_insert.sql` script in MySQL.
+Once again we used some scala code to iterate through the list. We generated then one hidden cell with a `date` class (remember it from the calendar chapter?), one for minutes input, one for a range slider for the intensity and one for the submit button. 
+```html
+@(...activities:List[Activity]...)
+...
+@for(a <- activities) {
+@helper.form(routes.UserActivityController.createUserActivity(a.name)) {
+...
+``` 
+The user will then have to fill the form with the duration of the activity in minutes and choose the intensity of the activity on a slider that gives an output 1-3. When submitting the form the router find and calls upon the `createUserActivity()` method in the controller to create a new UserActivity object.
+```java
+    @Security.Authenticated(Secured.class)
+    public static Result createUserActivity(String a){
+    	Form<UserActivity> newUA = form(UserActivity.class).bindFromRequest();
+    	Timestamp date = new Timestamp(newUA.get().date.getTime());
+    	newUA.get().date = date;
+    	User user = User.find.byId(request().username());
+        newUA.get().belongsTo = user;
+        newUA.get().activity = findActivityByName(a);
+    	if(newUA.hasErrors()) {
+    		return redirect(routes.IndexController.index());
+        } else {
+        //Multiply the minutes with the correct step factor, according to the intensity
+        if(newUA.get().intensity == 1){
+        	newUA.get().steps = newUA.get().steps * newUA.get().activity.low_intensity;
+        }else if(newUA.get().intensity == 2){
+        	newUA.get().steps = newUA.get().steps * newUA.get().activity.medium_intensity;
+        }else if(newUA.get().intensity == 3){
+        	newUA.get().steps = newUA.get().steps * newUA.get().activity.high_intensity;
+        }
+        UserActivity.save(newUA.get());
+        updateUserTrophies(user);
+        return redirect(routes.UserActivityController.useractivity());
+        }
+    }
+``` 
+Since an activity can have up to three intensities, the Activity model also have three intensity fields (int). In the controller we therefore have to check what kind of intensity the user chose in the form, and from that calculate how many steps the duration of the activity (in minutes) are worth in steps.
 #### User steps
 
 ## Goals and trophies
