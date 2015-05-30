@@ -584,7 +584,15 @@ As mentioned we have something called a click-tracker. It's actually better to c
 		return ok("Click count registered");
 	}
 ``` 
-As you can see the method takes two parameters, one to determine which UserModule to update. The UserModules are created as soon as the user registers the account and is therefore done in the SignUp controller.
+As you can see the method takes two parameters, one to determine which UserModule to update. This method is called by having a `OnClick` or `OnMouseOver` action in the ekement you want to track. This action shall call on the `clickTracker()` javascript function in `pushme.js` and include two arguments, the name of the element and the email of the user.
+```javascript
+function clickTracker(module, email){
+	$.post("/clickTracker/"+email+"/"+module, function( data ) {
+	});
+}
+```
+The router will then call on the controller method as described over.
+The UserModules are created as soon as the user registers the account and is therefore done in the SignUp controller.
 ```java
     public static void generateUserModules(String email){
     	List<Module> allModules = Module.find.all();
