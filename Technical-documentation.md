@@ -729,16 +729,50 @@ First of all let's have a look at the `createSurvey.scala.html` view. This is re
 ``` 
 This page consist of a Survey form, 20 input fields and a submit button. These fields are taking values for the five questions and the three belonging options. By submitting we're calling on the `createSurveyForm()` method.
 ```java
-@Security.Authenticated(Secured.class)
-	public static Result createSurveyForm(){
-    	Form<Survey> form = Form.form(Survey.class).bindFromRequest();
-    	form.get().save();
-    	return redirect("/survey");
-    }
+public static Result createSurveyForm(){
+      Form<Survey> form = Form.form(Survey.class).bindFromRequest();
+      form.get().save();
+      return redirect("/survey");
+}
 ```
 The Survey object is created and the survey table is updated.  
 The next we'll do then is to edit an existing survey. We click the edit button in the table and an `editSurvey()` method is called on and renders the `createSurvey.scala.html` page. This page has the same template as `createSurvey.scala.html`, but here every field are populated by scala code and the submit button calls on a rout that has the `editSurveyForm()` method.  
-
+```java
+public static Result editSurveyForm(Long id){
+      Form<Survey> form = Form.form(Survey.class).bindFromRequest();
+      Survey.update(id, form.get());
+      return redirect("/survey");
+}
+```
+The admin also has the possibility to deploy a survey one or all users. By clicking the deploy button a Bootstrap modal is displayed. In this modal we need to enter have the id of the survey to make sure the right survey is deployed. This is done with the following javascript:
+```javascript
+function setSurveyIdForDeployment(id){
+	$('#formSurvey').val(id);
+}
+```
+We also generate a dropdown list with all users with scala code.
+```html
+@(...users:List[User])
+...
+<input hidden type="text" id="formSurvey">
+<select id="formUser">
+   @for(u <- users){
+   <option value="@u.email">@u.email @u.name</option>
+   }
+</select>
+...
+<button onclick="deploySurvey()" type="submit">@Messages.get("survey.deploy")</button>
+```
+As you can see we're calling on a javascript method.
+```javascript
+function deploySurvey(){
+	user = $( "#formUser option:selected" ).val();
+	id = $( "#formSurvey" ).val();
+	$.post("/deploySurvey/"+id+'/'+user, function( data ) {
+		location.reload();
+	});
+}
+```
 
 ## Model costumization
 _Add as many modules you want_  
