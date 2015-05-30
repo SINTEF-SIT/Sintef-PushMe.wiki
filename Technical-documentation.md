@@ -483,6 +483,10 @@ When submitting the form the router would call on the `answerSurvey()` method th
 The last elemnt on the Dasboard page is a slider displaying motivational tips. For the slider we user Bootstrap Carousel. This were easily customizable by using scala code to iterate through our list of tips. This list were generated in the controller simply by calling on `Tips.all()` as an argument when rendering the page.
 
 ## Statistics
+The user should be able to see some basic statistics, therefore we decided to implement an Statistics view. In this view the user can see a donut chart that shows what activities he/she has been doing the most, and three line charts that display step registrations and the goals. One for daily steps, one for weekly and one for monthly.  
+These charts are mainly dependent on the inputs 
+
+## Leaderboard
 
 ## Profile
 
