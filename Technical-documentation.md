@@ -672,12 +672,19 @@ yet again we user scala code to iterate throught the lists and creating tables.
          @if(i.answered){
          <td><button onclick="showSurvey('survey@i.id')" data-toggle="modal" data-target="#myModal">Open</button></td>
           }else{
-         <td><div title="@Messages.get("admStat.notans")"><button type="button" disabled>Open</button></div>}</td>
+         <td><button disabled>Open</button>}</td>
       </tr>
       }
 ...
 ```
-
+When clicking the button in the survey list we call on a javascript in `pushme.js` thant shows a modal and populates it's fields with the survey answers.
+```javascript
+function showSurvey(id){
+        $(".surveyModal").hide();
+        $("#"+id).show();        
+}
+```
+Back when we rendered the page we created a Bootstrap modal for each SurveyAnswer the user had with a id corresponding to the SurveyAnswer id. Therefore we let the function take the id as an arguemnt to make sure the right modal is displayed.
 #### Survey
 
 ## Model costumization
