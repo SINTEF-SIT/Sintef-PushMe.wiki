@@ -788,5 +788,5 @@ The method takes the two arguments and then generate a SurveyAnswer object which
 ## Model costumization
 _Add as many modules you want_  
 _Add as many tips you want_  
-etc.
+etc.  
 _Easily customize values in the database for goals, trophies etc_ (simply edit values in `physact_insert.sql`)
