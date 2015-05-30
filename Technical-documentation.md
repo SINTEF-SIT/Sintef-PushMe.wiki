@@ -331,7 +331,7 @@ After entering the number of steps, and selecting the date in the calendar, the 
         }
     }
 ```
-The new UserSteps object is created and the list of steps and activities in the main view are updated (see the [Main template](Technical-documentation#Main-template) chapter)
+The new UserSteps object is created and the list of steps and activities in the main view are updated (see the [Main template](Technical-documentation#the-main-template) chapter)
 ## Goals and trophies
 
 ## Dashboard
