@@ -562,6 +562,43 @@ public static String update(String id, User user) {
     }
 ```
 
+
 ## Admin
+To be able to see the general usage of the system, and for SINTEF to be avble to look into each user, we had to create an admin part. We did that by giving the User model a boolean field called `isAdmin` and as you can seen in the [Login chapter](/Technical-documentation#login) the LoginController checks whether the user is an admin or not. Admin users are redirected to an admin dashboard called `adminDashboard.scala.html`. There are several pages the admin can go to. There is a user statistics page where the admin can see click-tracker values and read answered surveys and there is a survey page where the admin can create, edit and deploy surveys.
+
+#### Click tracking
+As mentioned we have something called a click-tracker. It's actually better to call it a Module tracker, since this is a function in the system that let's us track what modules in the system the user interacts with. A Module is a model that represent an element on the siste that the user are able to either click on or hover over. We have also created a UserModule model that includes the name of the element, the user and a counter field that is increased by +1 each time a `clickTracker()` method is called. 
+```java
+	public static Result clickTracker(String name, String email){
+		UserModule module = null;
+		User loggedOnUser = User.find.byId(email);
+		List<UserModule> moduleList = findUserModules(loggedOnUser);
+		for(UserModule i : moduleList){
+			if(i.module.name.equals(name)){
+				module = i;
+				break;
+				}
+		}
+		module.clickCounter++;
+		UserModule.update(module.id, module);
+		return ok("Click count registered");
+	}
+``` 
+As you can see the method takes two parameters, one to determine which UserModule to update. The UserModules are created as soon as the user registers the account. This is done in the SignUp controller.
+```java
+    public static void generateUserModules(String email){
+    	List<Module> allModules = Module.find.all();
+    	for(Module i : allModules){
+    		UserModule module = new UserModule();
+    		module.clickCounter = 0;
+        	module.user = User.find.byId(email);
+        	module.module = i;
+        	module.save();
+    	}    	
+    }
+```
+
+
 #### User statistics
+
 #### Survey
