@@ -8,14 +8,14 @@ We will in this chapter focus on the items in the requirements we did not implem
 * Easy to adapt new domains (NF5): As with NF1, this is also a task we believe we have succeeded with, but that has room for great improvements. The task was easy put to make the code easy to understand, and easy for other developers to take and use for other purposes. Our customer had several suggestions here, like creating an application for stop smoking or stop drinking. We have had this in the back of our heads constantly while developing our system, but there are nonetheless still room for improvements here.<br>
 * Application should work well for mobile devices (8): In the beginning of the development process, we played with the thought of creating a native mobile application instead of just creating a webpage working for both desktops and mobiles, but again, because of time constraints, we quickly understood that this would take too long to make. That is why we focused on creating a webpage first. It should work fine with mobile phones, but could probably need some improvements.<br>
 
-## Other ideas:<br>
+## Other ideas
 * Implement JodeTime for date/calendar(Improved run time and functionality).
 * Hide top leaderboard(short version) from leaderboard page
 * Implement better queries(instead of the itterations done in java)  
   
 ## Known bugs
-*
-* 
+* Morris line charts do not show correct x-values
+* Login and signup forms do not respond to hitting the enter-key
 * 
 * 
 * 
