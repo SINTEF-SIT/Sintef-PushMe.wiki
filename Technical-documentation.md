@@ -599,10 +599,89 @@ As you can see the method takes two parameters, one to determine which UserModul
 ```
 
 #### User statistics
+On the admin dashboard the admin is presented with a list over all users (excluding admin users). This list is generated as we've' seen earlier by iteration through a list of all users, creating a table where each row has a form that posts a route request when submitted. The list iteration looks like this:
+```html
+@(...users:List[User])
+...
+          @for(u <- users){
+          @if(u.isAdmin==false){
+		<tr>
+		   <td>@u.name</td>
+		   <td>@helper.form(routes.AdminController.userStatistics(u.email)){
+                   <input type="submit" class="btn btn-default" value="Go to">}
+                   </td>
+		</tr>
+		}}
+...
+```
+When a form is submitted the router call upon the ´userStatistics()´ method which renders the ´userStatistics.scla.html´ page, specified for the user by the `u.email`.
+```java
+@Security.Authenticated(Secured.class)
+	public static Result userStatistics(String email) {
+		if(ProfileController.findUser().isAdmin == true){
+			User user = User.find.byId(email);
+			return ok(userStatistics.render(ProfileController.findUser(), 
+					user,
+					findSurveyAnswers(user),
+					findUserModules(user)));
+		} else {
+			return IndexController.index();
+			}        
+    }
+```
+As we see above we take two new arguments when rendering the page, `findSurveyAnswers()` and `findUserModules()`. These are used to generate two lists, one to display the Module tracker values and one to display alle surveys deployed to the user.
+```java
+public static List<SurveyAnswer> findSurveyAnswers(User user){
+		List<SurveyAnswer> surveys = new ArrayList<SurveyAnswer>();
+		List<SurveyAnswer> allSurveys = SurveyAnswer.find.all();
+		for(SurveyAnswer i : allSurveys){
+			if(i.user.equals(user)){
+				surveys.add(i);
+			}
+		}
+		return surveys;
+	}
+
+public static List<UserModule> findUserModules(User user){
+		List<UserModule> userModuleList = new ArrayList<UserModule>();
+		List<UserModule> moduleList = UserModule.find.all();
+		for(UserModule i : moduleList){
+			if(i.user.equals(user)){
+				userModuleList.add(i);
+			}
+		}
+		return userModuleList;		
+	}
+```
+yet again we user scala code to iterate throught the lists and creating tables.
+```html
+@(...surveys: List[SurveyAnswer], modules: List[UserModule])
+...
+ @for(i <- modules){
+      <tr>
+         <td>@i.module.name</td>
+         <td>@i.module.description</td>
+         <td>@i.clickCounter</td>
+      </tr>
+...
+
+}
+@for(i <- surveys){
+      <tr>
+         <td>@i.survey.name</td>
+         @if(i.answered){
+         <td><button onclick="showSurvey('survey@i.id')" data-toggle="modal" data-target="#myModal">Open</button></td>
+          }else{
+         <td><div title="@Messages.get("admStat.notans")"><button type="button" disabled>Open</button></div>}</td>
+      </tr>
+      }
+...
+```
 
 #### Survey
 
 ## Model costumization
-_Add as many modules you want  
-_Add as many tips you want  
-_Easily customize values in the database for goals, trophies etc  
+_Add as many modules you want_  
+_Add as many tips you want_  
+etc.
+_Easily customize values in the database for goals, trophies etc_ (simply edit values in `physact_insert.sql`)
