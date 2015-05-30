@@ -584,7 +584,7 @@ As mentioned we have something called a click-tracker. It's actually better to c
 		return ok("Click count registered");
 	}
 ``` 
-As you can see the method takes two parameters, one to determine which UserModule to update. The UserModules are created as soon as the user registers the account. This is done in the SignUp controller.
+As you can see the method takes two parameters, one to determine which UserModule to update. The UserModules are created as soon as the user registers the account and is therefore done in the SignUp controller.
 ```java
     public static void generateUserModules(String email){
     	List<Module> allModules = Module.find.all();
@@ -598,7 +598,11 @@ As you can see the method takes two parameters, one to determine which UserModul
     }
 ```
 
-
 #### User statistics
 
 #### Survey
+
+## Model costumization
+_Add as many modules you want  
+_Add as many tips you want
+_Easily customize values in the database for goals, trophies etc
