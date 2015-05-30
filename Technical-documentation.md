@@ -214,3 +214,53 @@ The router finds the correct java method and uses a `.save()` method to create t
     	}    	
     }
 ```
+
+#### Login
+Now that we have a user registered in the database we're ready to log into the system. Like the SignUp modal we also have a LoginIn modal that shows when clicked on the login button in the navbar. This time the user need to enter the email and the password he/she entered during the registration process. The flow in the system is like this:
+The user enters the email and the password and then click the submit button to submit the Login form:
+```html
+@helper.form(routes.LoginController.authenticate()) {
+...
+<button type="submit">@Messages.get("index.submit")</button>
+}
+```
+The router finds the correct java method and checks if the email and password exist and correspond:
+```java
+    public static Result authenticate() {
+        Form<Login> loginForm = Form.form(Login.class).bindFromRequest();
+        if (loginForm.hasErrors()) {
+            return badRequest(login.render(loginForm));
+        } else {
+            session().clear();
+            session("email", loginForm.get().email);
+            if(User.find.byId(loginForm.get().email).isAdmin == false){
+            	return redirect(routes.DashboardController.dashboard());
+            	} else {
+            		return redirect(routes.AdminController.adminDashboard());
+            	}
+        }
+    }
+```
+If any error occur the user is returned to the login view, or else it's redirected to either the dashboard view or to the admin view if the user has the field `isAdmin==true` and has administrator privileges. A session is also created in the browser chache that holds onto the email of the logged on user. There need to be an session for the user to be able to use certain methods. We'll look into that now.
+
+#### Security and sessions
+As mentioned above, a session is created when a user logs on. To make sure only logged on user are able to use the system, we have created a `Secured` controller. This controller extends Play's `Security.Authenticator` and checks if there's a session every time it's called upon.
+```java
+public class Secured extends Security.Authenticator {
+    @Override
+    public String getUsername(Context ctx) {
+        return ctx.session().get("email");
+    }
+    @Override
+    public Result onUnauthorized(Context ctx) {
+        return redirect(routes.LoginController.login());
+    }
+}
+```
+As you can see there's two methods in the class. one to check for the session, and one to handle the situation if there happen to be no session. `getUsername()` returns the logged on user, while `onUnauthorized()` renders the login view.  
+This class is easily used by adding it ontop of a method:
+```java
+@Security.Authenticated(Secured.class)
+    public static Result RandomMethod(){
+...
+```
