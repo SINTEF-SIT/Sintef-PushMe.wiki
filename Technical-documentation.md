@@ -303,9 +303,35 @@ The user will then have to fill the form with the duration of the activity in mi
         }
     }
 ``` 
-Since an activity can have up to three intensities, the Activity model also have three intensity fields (int). In the controller we therefore have to check what kind of intensity the user chose in the form, and from that calculate how many steps the duration of the activity (in minutes) are worth in steps.
-#### User steps
+Since an activity can have up to three intensities, the Activity model also have three intensity fields (int). In the controller we therefore check what kind of intensity the user chose in the form, and from that calculate how many steps the duration of the activity (in minutes) are worth in steps.
 
+#### User steps
+The registration of the pedometer recordings are more straight forward. Here we only needed one table row and one form for creating a new UserSteps object.
+```html
+...
+@helper.form(routes.UserActivityController.addSteps()){
+	<input type="hidden" name="date" class="date" />
+	<input type ="number" placeholder="@Messages.get("main.steps")" required />
+	<button type="submit" style="height:30px;">@Messages.get("useract.add")</button>
+	}
+...
+```
+After entering the number of steps, and selecting the date in the calendar, the user clicks the submit button and the router calls on the `addSteps()` method.
+```java
+    @Security.Authenticated(Secured.class)
+    public static Result addSteps(){
+    	Form<UserSteps> newSteps = form(UserSteps.class).bindFromRequest();
+        	Timestamp date = new Timestamp(newSteps.get().date.getTime());
+        	newSteps.get().date = date;
+        	User user = User.find.byId(request().username());
+        	newSteps.get().belongsTo = user;
+        	UserSteps.save(newSteps.get());
+        	updateUserTrophies(user);
+            return redirect(routes.UserActivityController.useractivity());
+        }
+    }
+```
+The new UserSteps object is created and the list of steps and activities in the main view are updated (see the Main view chapter)
 ## Goals and trophies
 
 ## Dashboard
