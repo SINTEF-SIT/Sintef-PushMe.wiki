@@ -700,7 +700,7 @@ function showSurvey(id){
 Back when we rendered the page we created a Bootstrap modal for each SurveyAnswer the user had with an id corresponding to the SurveyAnswer id. Therefore we let the function take the id as an arguemnt to make sure the right modal is displayed.
 #### Survey
 On the `survey.scala.html` page the admin are presented with a list over all surveys made (PS: surveys, not SurveyAnswers). This list is like any other view generated with some scala code that generates a table and fills every row with information, submit buttons and forms.  
-In one cell we have the name of the survey, then once cell with and edit button, then one cell with a deploy button, and in the last one a button to display the answer stats for this survey.
+In one cell we have the name of the survey, then one cell with and edit button, then one cell with a deploy button, and in the last one a button to display the answer stats for this survey.  
 
 ## Model costumization
 _Add as many modules you want_  
