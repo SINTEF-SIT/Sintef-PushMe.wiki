@@ -591,7 +591,12 @@ function clickTracker(module, email){
 	});
 }
 ```
-The router will then call on the controller method as described over.
+Here is an example on how the tracker could be used:
+```html
+<div onMouseOver="clickTracker("element-name","user-email")"> YOUR ELEMENT </div>
+```
+When the element is interacted with the javascript will post a route and the router will then call on the controller method as described over.  
+  
 The UserModules are created as soon as the user registers the account and is therefore done in the SignUp controller.
 ```java
     public static void generateUserModules(String email){
@@ -692,8 +697,10 @@ function showSurvey(id){
         $("#"+id).show();        
 }
 ```
-Back when we rendered the page we created a Bootstrap modal for each SurveyAnswer the user had with a id corresponding to the SurveyAnswer id. Therefore we let the function take the id as an arguemnt to make sure the right modal is displayed.
+Back when we rendered the page we created a Bootstrap modal for each SurveyAnswer the user had with an id corresponding to the SurveyAnswer id. Therefore we let the function take the id as an arguemnt to make sure the right modal is displayed.
 #### Survey
+On the `survey.scala.html` page the admin are presented with a list over all surveys made (PS: surveys, not SurveyAnswers). This list is like any other view generated with some scala code that generates a table and fills every row with information, submit buttons and forms.  
+In one cell we have the name of the survey, then once cell with and edit button, then one cell with a deploy button, and in the last one a button to display the answer stats for this survey.
 
 ## Model costumization
 _Add as many modules you want_  
