@@ -19,4 +19,4 @@ We will in this chapter focus on the items in the requirements we did not implem
 * Login and signup forms do not respond to hitting the enter-key
 * Can't recieve week trophies
 * Password validation stops registration(commented out)
-* 
+* No message shown when trying to create new over existing user
