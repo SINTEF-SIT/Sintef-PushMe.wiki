@@ -532,6 +532,35 @@ The averange steps are produced in the LeaderboardController by summarizing all 
 	}
 ```
 ## Profile
+We wanted to give the user the freedom to edit the information that is saved on him/her. Therefore we created a Profile view. This view included a input field for each information registered on the user inside a User form. Email, password, name, dob, height, weight, gender and activity level. The only field we hindered the user from changing was the email field since we didn't think this was an necessity and it would cause more trouble in the database than we'd like.
+We populated the field simply by assigning the `value` attribute in each input with values by using scala code:
+```html
+@(...user:User)
+...
+@helper.form(routes.ProfileController.updateUser()){
+<label class="control-label">@Messages.get("profile.email"):</label>
+   <input disabled class="form-control" type="email" value="@user.email" name="email">              
+      <br>
+<label class="control-label">@Messages.get("profile.pass"):</label>
+   <input class="form-control" type="password" value="@user.password" name="password">
+...
+```
+Upon submitting this User form the router called on the `updateUser()` method in the ProfileController. This method acquired all User field from the form and called on a `User.update(Long id,User user)` in the `User` model.
+```java
+ @Security.Authenticated(Secured.class)
+ public static Result updateUser(){
+	User current_user = findUser();
+	Form<User> filledForm = Form.form(User.class).bindFromRequest();
+	User.update(current_user.email, filledForm.get());
+	return redirect(routes.DashboardController.dashboard());
+}
+```
+```java
+public static String update(String id, User user) {
+        user.update((Object)id);
+        return ("Your profile has been updated");
+    }
+```
 
 ## Admin
 #### User statistics
