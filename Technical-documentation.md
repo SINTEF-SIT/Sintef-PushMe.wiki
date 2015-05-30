@@ -126,3 +126,81 @@ public static Result deleteUA(Long id) {
     }
 ```
 By using a javascript to call upon the router we don't have to render the entire page again, and the list with activities are then updated dynamically. The procedure for deleting pedometer recordings is the pretty much the same, only with a route and methods with other names.
+
+#### Calories burned
+The next module on the main view is a box where the amount of calories burned on the selected day is displayed. This is done simply in the front-end by adding even more lines to our sweet calendar javascript code.
+```javascript
+...
+			sum = 0,
+			//Calculate burned calories
+			$("."+date).each(function() {
+			    var value = $(this).text();
+			    if(!isNaN(value) && value.length != 0) {
+			        sum += parseFloat(value);
+			    }
+			}),
+			$(".pedo-"+date).each(function() {
+			    var value = $(this).text();
+			    if(!isNaN(value) && value.length != 0) {
+			        sum += parseFloat(value);
+			    }
+			}),
+			//values taken from http://www.livestrong.com/article/238020-how-to-convert-pedometer-steps-to-calories/
+			$('.calories').text(Math.round((sum/2100)*99.75));;
+...
+```
+It takes the values from the displayed pedometer and activity cells and summarizes these values, and then display this value in a ´calories´ class.
+
+## Index
+Let's backtrack a little. Back to before the user is even able to render the main view. The front page `index.scala.html` is the first thing the user interracts with when entering the web application. This page has the same navigation and footer as in main, but the difference is that it has another set of buttons and therefore it can't use the main template. These buttons take you to either a login form, a signup form or let's you change the language of the system.
+
+#### Multi language
+You might be familiar with the term `i18n` from the Play documentation already. This is integrated as an feature in the Play Framework and let's us change the language of the system in an easy and structured way. This is done by creating a language file in the `/conf` directory, i.e. like this `conf/messages.en` and `messages.no`. You can see that we let the file end with the language code so that Play can recognize which language it is representing.  
+In this file we can then define several String values that will be called upon when generating the webpages. Here's an example from our english language file:
+```html
+index.login=Login
+```
+And an example from our norwegian language file:
+```html
+index.login=Logg inn
+```
+When coding the webpages we then simply call on these strings whenever we need to enter some text. Here's the scala code to do this:
+```html
+@Messages.get("index.login)
+```
+In the navbar we have buttons, represented by flag images, which can be clicked to change the language.
+The flow in the system to change the language looks like this:
+User clicks the button:
+```html
+@helper.form(routes.LanguageController.changeLanguage("no")){<button type="submit"/>Norwegian</button>}
+```
+This introduces us to a new way of calling on our back-end methods. By generating a form with scala get the java method we need to call upon and we're able to submit the form with a submit button.
+```java
+public class LanguageController extends Controller {
+
+	public static Result changeLanguage(String lang){
+		Controller.changeLang(lang);
+		return IndexController.index();
+	}	
+}
+```
+As you can see the `changeLanguage()` method takes the String argument and decides which language the system should be set to, before it renders the index page with the correct language Strings.
+
+#### SignUp
+Since the user need to have an account to login, we'll start with the e sign up process.  
+  
+The user clicks the sign up button:
+```html
+...
+<a class="btn">SignUp</button>
+...
+```
+Button calls on the `deleteUA()` javascript method:
+```javascript
+function deleteUA(id){
+	$.post("/useractivity/delete/"+id, function( data ) {
+		});
+	location.reload();
+}
+```
+Play then looks through the router after a ` POST   /useractivity/delete/:id` and sees than it shall call upon `Useract
