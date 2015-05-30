@@ -331,10 +331,94 @@ After entering the number of steps, and selecting the date in the calendar, the 
         }
     }
 ```
-The new UserSteps object is created and the list of steps and activities in the main view are updated (see the [Main template](Technical-documentation#the-main-template) chapter)
+The new UserSteps object is created and the list of steps and activities in the main view are updated (see the [Main template](Technical-documentation#the-main-template) chapter).
+
 ## Goals and trophies
+To increase the user's motivation to be more active and register more steps, we have created goals. These goals are weekly and monthly based and holds a set number of steps the user should try to reach within a timeframe. Since we have five activity levels a user can have, there are also five different goals with five different goal requirements for each type.  
+When a user logs into the application, a `getGoals()` method is run in the Statistics controller, and this method will by default run another method called `autoCreateGoals()`. If there are no goals within the current period of time, the method will create a new Goal object.
+```java
+    public static void autoCreateGoals() {
+		//Checks if there are a goal for this period, creates new if not!
+    	boolean weekCheck = false, monthCheck = false;
+    	List<Goal> goals = Goal.find.all();
+    	Calendar weekCal = Calendar.getInstance();
+    	weekCal.set(Calendar.DAY_OF_WEEK, weekCal.getActualMaximum(Calendar.DAY_OF_WEEK));
+    	Calendar monthCal = Calendar.getInstance();
+    	monthCal.set(Calendar.DAY_OF_MONTH, monthCal.getActualMaximum(Calendar.DAY_OF_MONTH));
+    	SimpleDateFormat fmt = new SimpleDateFormat("yyyyMMdd");
+		for (Goal g: goals) {
+			if (g.type.equals("week") && fmt.format(g.end).equals(fmt.format(weekCal.getTime())))
+				weekCheck = true;
+			else if (g.type.equals("month") &&  fmt.format(g.end).equals(fmt.format(monthCal.getTime())))
+				monthCheck = true;
+		}
+		if (weekCheck == false) {
+			for (ActivityLevel al: ActivityLevel.find.all()) {
+				Goal.createWeekGoal(al.description);
+			}
+		} if (monthCheck == false) {
+			for (ActivityLevel al: ActivityLevel.find.all()) {
+				Goal.createMonthGoal(al.description);
+			}
+		}
+    }
+```
+To give the user another motivational boost, we have also implemented a ranking system, where users are compared by how many trophies they have. A Trophie is a model that users are rewarded if they reach one of they're goals. One trophy for a weekly goal, and two trophies for a monthly goal. The `updateUserTrophy()` method is called on whenever a user registeres an activity or steps.This will then check if the user has reached the goal requirements and if the user already has a trophy from this period. 
+```java
+public static void updateUserTrophies(User user) {
+    	List<Goal> goals = Goal.all();
+    	List<UserActivity> userActivities = findUserActivities();
+    	List<UserSteps> userSteps = findPedoRecordings();
+    	Calendar cal = Calendar.getInstance();
+		cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+    	Date monthCheckDate = cal.getTime();
+    	cal = Calendar.getInstance();
+    	while (cal.get(Calendar.DAY_OF_WEEK) > cal.getFirstDayOfWeek()) {
+    	    cal.add(Calendar.DATE, -1);
+    	}
+    	double weekSteps = 0;
+    	double monthSteps = 0;
+    	for(UserActivity ua: userActivities) {
+			if (ua.date.after(cal.getTime())) {
+				cal.add(Calendar.DATE, 7);
+				if (ua.date.before(cal.getTime())) 
+					weekSteps += ua.steps;
+				cal.add(Calendar.DATE, -7);
+			} if (DateUtils.isSameDay(ua.date, monthCheckDate))
+				monthSteps += ua.steps;
+		}
+    	for(UserSteps us: userSteps) {
+    		if (us.date.after(cal.getTime())) {
+				cal.add(Calendar.DATE, 7);
+				if (us.date.before(cal.getTime())) 
+					weekSteps += us.steps;
+				cal.add(Calendar.DATE, -7);
+			} if (DateUtils.isSameDay(us.date, monthCheckDate))
+				monthSteps += us.steps;
+		}
+    	for (Goal g: goals) {
+    		if (g.activityLevel.description.trim().equals(user.current_al.trim())) {
+    			if (g.type.equals("week")) {
+    				cal.add(Calendar.DATE, 7);
+    				if (g.steps <= weekSteps && !trophyGained(user, cal.getTime())) {
+    					Trophy.createTrophy(1, "Week trophy: " + cal.getTime().toString(), cal.getTime(), user);
+    				}
+    			} if (g.type.equals("month") ) {
+    				cal = Calendar.getInstance();
+					cal.set(Calendar.DAY_OF_MONTH, cal.getActualMaximum(Calendar.DAY_OF_MONTH));
+    				if (g.steps <= monthSteps && !trophyGained(user, cal.getTime())) {
+    					Trophy.createTrophy(2, "Month trophy: " + cal.getTime().toString(), cal.getTime(), user);
+    				}
+    			} 
+    		}
+    	}
+    }
+```
+
 
 ## Dashboard
+#### Progress charts
+#### Survey submitting
 
 ## Statistics
 
