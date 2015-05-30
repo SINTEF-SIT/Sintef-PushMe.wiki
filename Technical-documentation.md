@@ -270,7 +270,8 @@ The system is mainly baseed upon the possibility to register steps acquired eith
 To be able to register activities we needed first of all to display a list of lots of activities. Theses activities were already populated in the database by running our `physact_insert.sql` script in MySQL.
 Once again we used some scala code to iterate through the list. We generated then one hidden cell with a `date` class (remember it from the calendar chapter?), one for minutes input, one for a range slider for the intensity and one for the submit button. 
 ```html
-@(...activities:List[Activity]...)
+@(...activities:List[Activity])
+<html>
 ...
 @for(a <- activities) {
 @helper.form(routes.UserActivityController.createUserActivity(a.name)) {
@@ -415,10 +416,44 @@ public static void updateUserTrophies(User user) {
     }
 ```
 
-
 ## Dashboard
-#### Progress charts
+The dashboard is the first view the system renders after a user has logged in. We wanted the dashboard to be as clean as possible, så we decided to have as few elements as possible. We ended up implementing a Bootstrap progress bar that displays the users step progression towards a daily goal, a slider with some helpfull tips, and a modal for the user to answer surveys in.
+
+#### Progress chart
+We chose to use a Bootstrap progress bar since it was really easy to costumize, and needed minimal with inputs. 
+The main function with the progress bar is to make it grow according to our precentage input. This was done by giving the input to the `width` CSS style through some scala code.
+```html
+@(...goals: List[Goal], monthlySteps:List[Integer])
+<html>
+...
+<div class="progress-bars">
+<h1>Daily progress</h1><h2>@monthlySteps.last / @{math round(goals.get(0).steps/7)} steps - @{math round(monthlySteps.last/(goals.get(0).steps/7))*100}%</h2>
+<div class="progress" style="height:100px;margin-top:10px;background:grey">
+  <div class="progress-bar" role="progressbar" aria-valuenow="60" aria-valuemin="0" aria-valuemax="@{goals.get(0).steps/7}" style="width:@{(monthlySteps.last/(goals.get(0).steps/7))*100}%;">
+  </div>
+</div>
+```
+The trick here was to get the daily goal, which was done by taking `goals.get(0)`, a random weekly goal, and divide it by seven. Then we needed the number of steps recoreded for today, and that was done by using `monthlySteps.last`. _(BUG: returns last recorded step reg, not necessary recorded today)_
+
 #### Survey submitting
+As the admin are able to create and deploy serveys to the users, we needed an obvious place to display it. We decided therefore to set it on top of the dashboard. This is a modal that will only display when the user has a survey waiting to be answered. This was accomplished by having a `surveyChecker()` method in the DashboardController that would create a list of surveys waiting on the user, and this list were put into the dashboard an argument.
+```java 
+public static List<Survey> surveyChecker(User user){
+		List<Survey> surveys = new ArrayList<>();
+		surveyIds = new ArrayList<Long>();
+		List<SurveyAnswer> allSurveys = SurveyAnswer.find.all();
+		for(SurveyAnswer i : allSurveys){
+			if(i.user.equals(user) && i.answered == false){
+				surveys.add(i.survey);
+				surveyIds.add(i.id);
+			}
+		}
+		return surveys;
+	}
+```
+If the list were empty nothing would show, and if there were surveys waiting the modal would show. 
+
+#### Tips
 
 ## Statistics
 
