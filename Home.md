@@ -1,4 +1,4 @@
-Welcome to the Sintef-PushMe wiki!
+### Welcome to the Sintef-PushMe wiki!
 
 ## Quick navigation
 | Main concept | Logic | Install | User manual | System testing | Further dev | 
