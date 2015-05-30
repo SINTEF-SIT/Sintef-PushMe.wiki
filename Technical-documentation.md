@@ -258,9 +258,25 @@ public class Secured extends Security.Authenticator {
 }
 ```
 As you can see there's two methods in the class. one to check for the session, and one to handle the situation if there happen to be no session. `getUsername()` returns the logged on user, while `onUnauthorized()` renders the login view.  
-This class is easily used by adding it ontop of a method:
+This class is easily used to restrict methods by adding it on top of them:
 ```java
 @Security.Authenticated(Secured.class)
     public static Result RandomMethod(){
 ...
 ```
+## Step registration
+
+#### User activities
+#### User steps
+
+## Goals and trophies
+
+## Dashboard
+
+## Statistics
+
+## Profile
+
+## Admin
+#### User statistics
+#### Survey
