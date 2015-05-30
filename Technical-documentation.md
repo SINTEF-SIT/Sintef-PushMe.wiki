@@ -700,7 +700,45 @@ function showSurvey(id){
 Back when we rendered the page we created a Bootstrap modal for each SurveyAnswer the user had with an id corresponding to the SurveyAnswer id. Therefore we let the function take the id as an arguemnt to make sure the right modal is displayed.
 #### Survey
 On the `survey.scala.html` page the admin are presented with a list over all surveys made (PS: surveys, not SurveyAnswers). This list is like any other view generated with some scala code that generates a table and fills every row with information, submit buttons and forms.  
-In one cell we have the name of the survey, then one cell with and edit button, then one cell with a deploy button, and in the last one a button to display the answer stats for this survey.  
+In one cell we have the name of the survey, then one cell with an edit button, then one cell with a deploy button, and in the last one a button to display the answer stats for this survey. On the bottom we also have a button that let's the user create a new survey.
+```html
+@(...surveys:List[Survey])
+...
+@for(survey <- surveys){
+   <tr>
+      <td>@survey.name</td>
+      <td><a href="/editSurvey/@survey.id"><input type="button" value="@Messages.get("survey.edit")"></a></td>
+      <td><input type="button" onclick="deleteSurvey(@survey.id)" value="@Messages.get("survey.delete")"></td>
+      <td><button type="button" onclick="setSurveyIdForDeployment(@survey.id)" data-toggle="modal" data-target="#deploy">Deploy</button></td>
+   </tr>
+}
+...
+<a href="/createSurvey"><button" class="btn btn-primary">@Messages.get("survey.creSurvey")</button></a>
+...
+```
+First of all let's have a look at the `createSurvey.scala.html` view. This is rendered after clicking the button above and after the router has called onto the render method.
+```java
+@Security.Authenticated(Secured.class)
+	public static Result createSurvey() {
+		if(ProfileController.findUser().isAdmin == true){
+			return ok(createSurvey.render(ProfileController.findUser()));
+		} else {
+			return IndexController.index();
+			}        
+    }
+``` 
+This page consist of a Survey form, 20 input fields and a submit button. These fields are taking values for the five questions and the three belonging options. By submitting we're calling on the `createSurveyForm()` method.
+```java
+@Security.Authenticated(Secured.class)
+	public static Result createSurveyForm(){
+    	Form<Survey> form = Form.form(Survey.class).bindFromRequest();
+    	form.get().save();
+    	return redirect("/survey");
+    }
+```
+The Survey object is created and the survey table is updated.  
+The next we'll do then is to edit an existing survey. We click the edit button in the table and an `editSurvey()` method is called on and renders the `createSurvey.scala.html` page. This page has the same template as `createSurvey.scala.html`, but here every field are populated by scala code and the submit button calls on a rout that has the `editSurveyForm()` method.  
+
 
 ## Model costumization
 _Add as many modules you want_  
