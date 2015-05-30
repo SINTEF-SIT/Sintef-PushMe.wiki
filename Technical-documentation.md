@@ -436,7 +436,7 @@ The main function with the progress bar is to make it grow according to our prec
 The trick here was to get the daily goal, which was done by taking `goals.get(0)`, a random weekly goal, and divide it by seven. Then we needed the number of steps recoreded for today, and that was done by using `monthlySteps.last`. _(BUG: returns last recorded step reg, not necessary recorded today)_
 
 #### Survey submitting
-As the admin are able to create and deploy serveys to the users, we needed an obvious place to display it. We decided therefore to set it on top of the dashboard. This is a modal that will only display when the user has a survey waiting to be answered. This was accomplished by having a `surveyChecker()` method in the DashboardController that would create a list of surveys waiting on the user, and this list were put into the dashboard an argument.
+As the admin are able to create and deploy serveys to the users, we needed an obvious place to display it. We decided therefore to set it on top of the dashboard. This is a modal that will only display when the user has a survey waiting to be answered. This was accomplished by having a `surveyChecker()` method in the DashboardController that would create a list of surveys waiting on the user, and this list were put into the dashboard as an argument.
 ```java 
 public static List<Survey> surveyChecker(User user){
 		List<Survey> surveys = new ArrayList<>();
@@ -451,7 +451,20 @@ public static List<Survey> surveyChecker(User user){
 		return surveys;
 	}
 ```
-If the list were empty nothing would show, and if there were surveys waiting the modal would show. 
+A scala if-sentence checked if the list were empty or not and would generate the code only if there were surveys waiting.
+```html
+@if(!surveys.isEmpty()){...}
+```
+The survey form consist of five questions with three options/answers each. We made therefore a field for all questions and options in the Survey model and five integer fields in the SurveyAnswer that could go up to 3. These integer field would then represent the three options for each question. When generating the form where the user should answer the survey, we face the radio buttons the values 1-3 in order, so that we could later easily see what option they had chosen. Here's an example from a question in the survey form:
+```html
+@(...surveys:List[Survey])
+...
+      <h3>@surveys.get(0).question1</h3><br>
+      <input type="radio" name="question1" value="1">@surveys.get(0).option1_1<br>
+      <input type="radio" name="question1" value="2">@surveys.get(0).option2_1<br>
+      <input type="radio" name="question1" value="3">@surveys.get(0).option3_1<br>
+...
+```
 
 #### Tips
 
