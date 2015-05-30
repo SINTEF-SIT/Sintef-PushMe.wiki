@@ -773,6 +773,17 @@ function deploySurvey(){
 	});
 }
 ```
+This scripts posts a route request and the router then calls on a `deploySurvey()` method in the AdminController.
+```java
+public static Result deploySurvey(Long id, String user){
+		SurveyAnswer survey = new SurveyAnswer();
+		survey.survey = Survey.find.byId(id);
+		survey.user = User.find.byId(user);
+		survey.save();
+    	return redirect("/survey");
+    }
+```
+The method takes the two arguments and then generate a SurveyAnswer object which is linked to the user.
 
 ## Model costumization
 _Add as many modules you want_  
