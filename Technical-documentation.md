@@ -174,7 +174,7 @@ User clicks the button:
 ```html
 @helper.form(routes.LanguageController.changeLanguage("no")){<button type="submit"/>Norwegian</button>}
 ```
-This introduces us to a new way of calling on our back-end methods. By generating a form with scala get the java method we need to call upon and we're able to submit the form with a submit button.
+This introduces us to a new way of calling on our back-end methods. By using scala to generate a `<form action="/lang/no" method="POST">...</form>` we're able to submit the form with a submit button and calling on the correct method throught the router.
 ```java
 public class LanguageController extends Controller {
 
@@ -187,20 +187,30 @@ public class LanguageController extends Controller {
 As you can see the `changeLanguage()` method takes the String argument and decides which language the system should be set to, before it renders the index page with the correct language Strings.
 
 #### SignUp
-Since the user need to have an account to login, we'll start with the e sign up process.  
-  
+Now that the you understad what is written on the page, you'll want to enter the application. But first you'll need to register an account. The sign up view is hardcoded as a Bootstrap modal into the index page but is hidden until the user clicks the sign up button. Here's the flow in the system when a user creates a new account:
 The user clicks the sign up button:
 ```html
 ...
-<a class="btn">SignUp</button>
+<a class="btn">@Messages.get("index.register")</button>
 ...
 ```
-Button calls on the `deleteUA()` javascript method:
-```javascript
-function deleteUA(id){
-	$.post("/useractivity/delete/"+id, function( data ) {
-		});
-	location.reload();
+The Bootstrap modal pops up and the user goes through three stages where some login and general information needs to be entered in a form. The user then click the submit button to submit the form:
+```html
+@helper.form(routes.SignupController.createUser()) {
+...
+<button type="submit">@Messages.get("index.submit")</button>
 }
 ```
-Play then looks through the router after a ` POST   /useractivity/delete/:id` and sees than it shall call upon `Useract
+The router finds the correct java method and uses a `.save()` method to create the new user in the database.
+```java
+    public static void generateUserModules(String email){
+    	List<Module> allModules = Module.find.all();
+    	for(Module i : allModules){
+    		UserModule module = new UserModule();
+    		module.clickCounter = 0;
+        	module.user = User.find.byId(email);
+        	module.module = i;
+        	module.save();
+    	}    	
+    }
+```
