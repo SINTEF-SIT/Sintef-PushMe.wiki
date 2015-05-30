@@ -604,5 +604,5 @@ As you can see the method takes two parameters, one to determine which UserModul
 
 ## Model costumization
 _Add as many modules you want  
-_Add as many tips you want
-_Easily customize values in the database for goals, trophies etc
+_Add as many tips you want  
+_Easily customize values in the database for goals, trophies etc  
