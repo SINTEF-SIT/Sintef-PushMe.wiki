@@ -1,4 +1,4 @@
-From the requirements:<br>
+## From the requirements:<br>
 As always with new products, there are items one did not have the time to implement, good ideas that appear too late in the project or just good ideas that needs a lot of research and development time.
 We will in this chapter focus on the items in the requirements we did not implement. A full list of all requirements and the status of these can be found in the chapter called Use cases (ch. 2.3), but we will try to elaborate on each item here: <br>
 •	Admin functionality to see user statistics and turn on/off features (F3): This requirement should probably have been split into two or several different items, because we did have the time to implement the first part. Admin functionality was part of the requirements from our customer, and thus we had to make at least enough to fill that requirement, so logging in as an admin to see a given user's statistics is possible in today's solution. The part we did not have the time to implement was the possibility to turn on and of features. The thought was that all modules (like different tables and graphs) should be fully customizable, and that the administrator could turn these on and off for each user. This way, the interaction between the user and an interventionist could work completely down on a detail level, and the user could have his or her environment set up exactly the way he or she would have it. Or, how the interventionist would have it, for that matter. By making the modules customizable, it would also be easier for future developers to make new modules, and then turn old modules off if they ever got obsolete, without removing any code.<br>
@@ -8,7 +8,14 @@ We will in this chapter focus on the items in the requirements we did not implem
 •	Easy to adapt new domains (NF5): As with NF1, this is also a task we believe we have succeeded with, but that has room for great improvements. The task was easy put to make the code easy to understand, and easy for other developers to take and use for other purposes. Our customer had several suggestions here, like creating an application for stop smoking or stop drinking. We have had this in the back of our heads constantly while developing our system, but there are nonetheless still room for improvements here.<br>
 •	Application should work well for mobile devices (8): In the beginning of the development process, we played with the thought of creating a native mobile application instead of just creating a webpage working for both desktops and mobiles, but again, because of time constraints, we quickly understood that this would take too long to make. That is why we focused on creating a webpage first. It should work fine with mobile phones, but could probably need some improvements.<br>
 
-Other ideas:<br>
+## Other ideas:<br>
 - Implement JodeTime for date/calendar(Improved run time and functionality).
 - Hide top leaderboard(short version) from leaderboard page
-- Implement better queries(instead of the itterations done in java)
+- Implement better queries(instead of the itterations done in java)  
+  
+## Known bugs
+*
+* 
+* 
+* 
+* 
