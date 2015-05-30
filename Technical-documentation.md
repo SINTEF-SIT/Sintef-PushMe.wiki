@@ -465,8 +465,22 @@ The survey form consist of five questions with three options/answers each. We ma
       <input type="radio" name="question1" value="3">@surveys.get(0).option3_1<br>
 ...
 ```
+When submitting the form the router would call on the `answerSurvey()` method that updated the already existing SurveyAnswer object with the answers and set `answered=true`. 
+```java
+	@Security.Authenticated(Secured.class)
+	public static Result answerSurvey(Long id){
+		Form<SurveyAnswer> form = Form.form(SurveyAnswer.class).bindFromRequest();
+		SurveyAnswer oldSurvey = SurveyAnswer.find.byId(id);
+		form.get().answered = true;
+		form.get().user = oldSurvey.user;
+		form.get().survey = oldSurvey.survey;
+		SurveyAnswer.update(id, form.get());
+		return redirect("/dashboard");
+	}
+```
 
 #### Tips
+The last elemnt on the Dasboard page is a slider displaying motivational tips. For the slider we user Bootstrap Carousel. This were easily customizable by using scala code to iterate through our list of tips. This list were generated in the controller simply by calling on `Tips.all()` as an argument when rendering the page.
 
 ## Statistics
 
