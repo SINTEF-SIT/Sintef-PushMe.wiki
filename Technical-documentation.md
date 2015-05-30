@@ -11,7 +11,7 @@ Here is a few links you might find helpfull:
 Congratulations! You are now ready to [install](/IT2901PhysicalActivity/Sintef-PushMe/wiki/Installation-manual) PushMe and do [whatever](/IT2901PhysicalActivity/Sintef-PushMe/wiki/Apache-license-2.0) changes you'd like.
 
 
-# Logic description 
+# The code and logic behind PushMe
 This chapter will contain a description of each part of the system. It will tell you how they were implemented, what code languages were used, and which elements are dependent on eachother.
 
 ## The main template
@@ -65,3 +65,64 @@ The method returns a Result which then renders the Dashboard site. You can see t
 <title>@title</title>
 ...
 ```
+As we're using Bootstrap for the design of our page it's both responsive and mobile-friendly. By minimizing the browser screen to mobile size, the navigation bar collapses and the buttons are ordered in a dropdown list instead of a straight line. This is done by using the Bootstrap `navbar` classes.
+
+#### Calendar
+The calendar has an important part in the system. It's made by cosumizing a JQuery [datepicker] (https://jqueryui.com/datepicker/). This costumization has been done in the `jquery-ui-1.9.2.custom.js` file and the `jquery-ui-1.9.2.custom.css` file.  
+The main functionality of the calendar is to give a date as an output when a date cell in the calendar is selected. This is acomplished by adding a custom javascript in our `pushme.js` file that looks like this:
+```javascript
+/*Use date checked in the calendar*/
+$(function () {	
+	$("#datepicker").datepicker({
+		inline: true,
+		dateFormat: 'yy-mm-dd',
+		onSelect: function () {
+			date = this.value,
+			$('.date').val(this.value),
+...
+```
+What we do here is using JQuery to find the classes that needs a date as input and give them this as a value.
+In this particular case we're setting the date in a `date` class which is contained in the forms where we're registering the user activities and the pedometer recordings in `userActivity.scala.html`. We'll look more into this later.
+
+#### Daily activities
+Under the calendar there's a box called Daily Activities. This contains two lists. One that displays pedometer recordings registered on the selected day in the calendar, and one that shows the activites.  
+This is accomplished by taking in the needed information as paramters in the document : `activities: List[UserActivity], userSteps: List[UserSteps]`. These lists is iterated and displayed with an simple scala for-loop. I.e:
+```html
+...
+@for(a <- userSteps){ <td class="@a.date.format("yyyy-MM-dd") daily-activity"> a.steps </td> }
+...
+```
+Since we only want the list to display the activities from the day selected in the calendar, we have added a few more lines in our calendar script:
+```html
+...
+			$('tbody tr:has(div.daily-activity)').hide(),
+			$('tbody tr:has(div.'+ date +')').show(),
+			$('tbody tr:has(div.daily-pedo)').hide(),
+			$('tbody tr:has(div.pedo-'+ date +')').show(),
+...
+```
+By giving the table cells each a class according to their `date` field, we can with JQuery first hide alle rows, then find the ones that contain the selected date, and show them. The same process is done with the pedometer list.  
+There is also a table cell that has a delete button that gives the user the possibility to delete the activity or pedometer recording in that row.  
+Here's the flow in the system by doing so:.
+User clicks the button:
+```html
+...
+<button onclick="deleteUA(@a.id)">Delete</button>
+...
+```
+Button calls on the `deleteUA()` javascript method:
+```javascript
+function deleteUA(id){
+	$.post("/useractivity/delete/"+id, function( data ) {
+		});
+	location.reload();
+}
+```
+Play then looks through the router after a ` POST   /useractivity/delete/:id` and sees than it shall call upon `UseractivityController.deleteUA(id:)`:
+```java
+public static Result deleteUA(Long id) {
+    	UserActivity.find.ref(id).delete();
+    	return controllers.UserActivityController.useractivity();
+    }
+```
+By using a javascript to call upon the router we don't have to render the entire page again, and the list with activities are then updated dynamically. The procedure for deleting pedometer recordings is the pretty much the same, only with a route and methods with other names.
