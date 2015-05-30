@@ -483,13 +483,54 @@ When submitting the form the router would call on the `answerSurvey()` method th
 The last elemnt on the Dasboard page is a slider displaying motivational tips. For the slider we user Bootstrap Carousel. This were easily customizable by using scala code to iterate through our list of tips. This list were generated in the controller simply by calling on `Tips.all()` as an argument when rendering the page.
 
 ## Statistics
-The user should be able to see some basic statistics, therefore we decided to implement an Statistics view. In this view the user can see a [Morris](https://morrisjs.github.io/morris.js/index.html) donut chart that shows what activities he/she has been doing the most, and two [Morris](https://morrisjs.github.io/morris.js/index.html) line charts that display step registrations and the goals. One for daily steps and one for monthly.  
+The user should be able to see some basic statistics, therefore we decided to implement an Statistics view. In this view the user can see a [Morris](https://morrisjs.github.io/morris.js/index.html) donut chart that shows what activities he/she has been doing the most, and two [Morris](https://morrisjs.github.io/morris.js/index.html) line charts that display step registrations and the goals. One for daily steps and one for monthly. The Morris charts requires us to import the `morris.min.js` and `raphael-min.js` javascripts.  
 These charts are mainly dependent on the inputs `monthLineData: List[Integer]` and `yearLineData: List[Integer]`. To customize these graphs we hardcoded some javascripts in the body of the scala.html document and then used scala code to get what inputs we needed.  
   
 The `monthLineData` list is created in the StatisticsController. There it is populated with 30 ordered values that shall represent steps for the last 30 days. `monthLineData.get(29)` will then be the steps registered today, and `monthLineData.get(0)` the steps registered 30 days ago. 
 
 ## Leaderboard
-
+As mentioned earlier we have implemented a ranking system based on the number each user has aquired. To let the users compare eachother and see their progression we have made a Leaderboard view. In this view we have simply iterated through a `leaderboard` Map that holds users and their trophy amount and is ordered in the back-end so that the one with most trphies is on top. This is how easy we have done it:
+```html
+@(...leaderboard: Map[User, Integer], averageSteps: Map[User, Integer])
+<html>
+...
+				@for((leaderboardUser, score) <- leaderboard) {
+				@if(leaderboardUser.isAdmin == false){
+					<tr>
+						<td>@{counter+=1;counter}</td>
+						<td>@leaderboardUser.name</td>
+						<td>@score x<i class="fa fa-fw fa-trophy"></i></td>
+						<td style="width:10%">@averageSteps(leaderboardUser)</td>
+					</tr>
+				}}
+```
+As you might have noticed there is two coloms besides the username and the score. These are coloms to show the rank number and to show the averange steps of the user. The counter for the rank numbering is implemented by importing some java functionality to the document and initializing an Integer variable.
+```html
+@import java.math.BigInteger; var counter=0
+```
+The averange steps are produced in the LeaderboardController by summarizing all steps registered from activities and pedometer recordings, and then divided by the number of days since the first registration took place.
+```java
+	public static Double getAverageUserSteps(User user) {
+		Double averageSteps = 0.0;
+		Double numberOfSteps = 0.0;
+		List<UserActivity> userActivities = UserActivityController.findUserActivities(user);
+		List<UserSteps> userSteps = UserActivityController.findPedoRecordings(user);
+		Date date = Calendar.getInstance().getTime();
+		for (UserActivity ua: userActivities) {
+			numberOfSteps += ua.steps;
+			if (ua.date.before(date))
+				date = ua.date;
+		}for (UserSteps us: userSteps) {
+			numberOfSteps += us.steps;
+			if (us.date.before(date))
+				date = us.date;
+		} long daysSinceStart = (Calendar.getInstance().getTimeInMillis() - date.getTime()) / (1000 * 60 * 60 * 24);
+		if (daysSinceStart < 1)
+			daysSinceStart = 1;
+		averageSteps = numberOfSteps / daysSinceStart;
+		return averageSteps;
+	}
+```
 ## Profile
 
 ## Admin
